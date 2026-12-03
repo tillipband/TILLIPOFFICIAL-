@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TILLIP | Official Band Website</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif'],
+            display: ['Inter', 'Prompt', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              900: '#2e1065',
+              neon: '#d946ef',
+              cyan: '#06b6d4'
+            },
+            dark: {
+              950: '#07070b',
+              900: '#0d0d14',
+              800: '#151520',
+              700: '#1e1e2e'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Smooth Transitions */
+    body {
+      background-color: #07070b;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0d14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e2e42;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+    .glass-nav {
+      background: rgba(13, 13, 20, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(21, 21, 32, 0.85), rgba(13, 13, 20, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .neon-glow {
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.35), 0 0 60px rgba(217, 70, 239, 0.15);
+    }
+    .text-gradient {
+      background: linear-gradient(to right, #c084fc, #f472b6, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Audio Visualizer Bars */
+    @keyframes eqBar {
+      0%, 100% { height: 20%; }
+      50% { height: 100%; }
+    }
+    .eq-bar {
+      animation: eqBar 0.8s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+    .paused .eq-bar {
+      animation-play-state: paused;
+      height: 25% !important;
+    }
+    /* Custom Range Slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      background: #d946ef;
+      cursor: pointer;
+      margin-top: -5px;
+      box-shadow: 0 0 10px rgba(217, 70, 239, 0.8);
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-28">
+
+  <!-- Toast Notification Container (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-white/10 shadow-2xl">
+      <div class="flex items-center gap-3 text-amber-400 mb-3">
+        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        <h3 id="confirm-title" class="text-lg font-bold text-white">ยืนยันการทำรายการ</h3>
+      </div>
+      <p id="confirm-message" class="text-slate-300 text-sm mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-medium transition">ยกเลิก</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:opacity-90 text-white text-sm font-semibold transition">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Band Logo (Dynamic from Admin DB) -->
+        <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none">
+          <div id="nav-logo-img-wrap" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-neon p-0.5 flex items-center justify-center overflow-hidden shadow-lg group-hover:scale-105 transition">
+            <img id="nav-logo-img" src="" alt="TILLIP Logo" class="w-full h-full object-cover rounded-[10px] hidden" />
+            <span id="nav-logo-fallback" class="font-display font-black text-xl tracking-tighter text-white">TL</span>
+          </div>
+          <div>
+            <span id="nav-brand-name" class="font-display font-black text-xl sm:text-2xl tracking-widest text-white group-hover:text-gradient transition">TILLIP</span>
+            <span class="block text-[10px] uppercase tracking-[0.25em] text-brand-400 -mt-1">Official Site</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-white bg-white/10 transition">หน้าหลัก</button>
+          <button onclick="navigateTo('music')" data-nav="music" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">ฟังเพลง & MV</button>
+          <button onclick="navigateTo('members')" data-nav="members" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">สมาชิกวง</button>
+          <button onclick="navigateTo('history')" data-nav="history" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">ประวัติวง</button>
+          <button onclick="navigateTo('fans')" data-nav="fans" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5">
+            <span>ทำเนียบแฟนคลับ</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-neon/20 text-brand-neon border border-brand-neon/30">RANK</span>
+          </button>
+          <button id="nav-admin-btn" onclick="navigateTo('admin')" data-nav="admin" class="nav-btn hidden px-3.5 py-2 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>ADMIN PANEL</span>
+          </button>
+        </nav>
+
+        <!-- Right Actions: Notifications & Auth -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Notification Bell -->
+          <button onclick="navigateTo('notifications')" class="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 transition" title="แจ้งเตือนและข่าวสาร">
+            <i class="fa-regular fa-bell text-lg"></i>
+            <span id="notif-badge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-brand-neon text-white text-[11px] font-bold flex items-center justify-center shadow-lg">0</span>
+          </button>
+
+          <!-- User Status / Login Button -->
+          <div id="auth-header-area">
+            <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-neon hover:opacity-90 text-white text-sm font-semibold shadow-lg transition flex items-center gap-2">
+              <i class="fa-regular fa-user"></i>
+              <span class="hidden sm:inline">เข้าสู่ระบบ</span>
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-dark-900/95 px-4 pt-3 pb-5 space-y-1.5">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">🏠 หน้าหลัก (Home)</button>
+      <button onclick="navigateTo('music'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">🎵 ฟังเพลง & MV (Music & Video)</button>
+      <button onclick="navigateTo('members'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">🎸 สมาชิกวง (Members)</button>
+      <button onclick="navigateTo('history'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">📖 ประวัติวง (History)</button>
+      <button onclick="navigateTo('fans'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">👑 ทำเนียบแฟนคลับ & ยศ (Fan Ranks)</button>
+      <button onclick="navigateTo('notifications'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">🔔 แจ้งเตือน & ข่าวสาร (News)</button>
+      <button id="mobile-admin-btn" onclick="navigateTo('admin'); toggleMobileMenu()" class="hidden w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30">🛡️ ADMIN PANEL (จัดการระบบ)</button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT VIEWS ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- 1. HOME SECTION -->
+    <section id="view-home" class="space-y-12">
+      <!-- Hero Banner -->
+      <div class="relative rounded-3xl overflow-hidden border border-white/10 neon-glow">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-950 via-dark-950/85 to-transparent z-10"></div>
+        <img id="hero-banner-img" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=80" onerror="this.src='https://placehold.co/1600x700/151520/a78bfa?text=TILLIP+OFFICIAL'" alt="TILLIP Band Hero" class="w-full h-[420px] sm:h-[500px] object-cover object-center" />
+        
+        <div class="absolute inset-0 z-20 flex flex-col justify-center p-6 sm:p-12 lg:p-16 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-300 text-xs font-semibold w-fit mb-4">
+            <span class="w-2 h-2 rounded-full bg-brand-neon animate-ping"></span>
+            <span>OFFICIAL DIGITAL PORTAL • 2026</span>
+          </div>
+          <h1 id="hero-title" class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-4 leading-tight">
+            WE ARE <span class="text-gradient">TILLIP</span>
+          </h1>
+          <p id="hero-subtitle" class="text-slate-300 text-sm sm:text-lg mb-8 leading-relaxed max-w-xl">
+            ยินดีต้อนรับสู่พื้นที่อย่างเป็นทางการของวง TILLIP รับฟังซิงเกิลล่าสุด รับชม Music Video สุดเอ็กซ์คลูซีฟ และสะสมชั่วโมงการฟังเพื่อปลดล็อกยศแฟนคลับระดับตำนาน
+          </p>
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <button onclick="navigateTo('music'); playTrackByIndex(0)" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-brand-neon hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-xl transition flex items-center gap-2.5">
+              <i class="fa-solid fa-play"></i>
+              <span>ฟังเพลงล่าสุดทันที</span>
+            </button>
+            <button onclick="navigateTo('music')" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition flex items-center gap-2">
+              <i class="fa-solid fa-film text-brand-400"></i>
+              <span>ดู Music Video</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Fan Rank Status Bar (Shows Guest or Logged-In User Progress) -->
+      <div id="home-rank-banner" class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4 w-full md:w-auto">
+          <div id="home-user-badge-icon" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-600/30 to-brand-neon/30 border border-brand-400/30 flex items-center justify-center text-3xl shrink-0">
+            🎧
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="home-user-name" class="font-bold text-white text-lg">ผู้เยี่ยมชมทั่วไป (Guest Listener)</span>
+              <span id="home-user-rank-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-white/10">Newcomer Listener</span>
+            </div>
+            <p id="home-user-rank-desc" class="text-xs sm:text-sm text-slate-400 mt-1">
+              ระบบกำลังตรวจจับการฟังเพลงของคุณ! ล็อกอินหรือสมัครสมาชิกฟรีเพื่อบันทึกยอดฟังและเลื่อนยศแฟนคลับวง TILLIP
+            </p>
+          </div>
+        </div>
+
+        <div class="w-full md:w-80 space-y-2">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-slate-400">ความคืบหน้าสู่ยศถัดไป</span>
+            <span id="home-rank-progress-text" class="text-brand-400 font-bold">0 / 180 วินาที</span>
+          </div>
+          <div class="w-full h-2.5 bg-dark-950 rounded-full overflow-hidden border border-white/5">
+            <div id="home-rank-progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-brand-neon rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between items-center pt-1">
+            <span id="home-total-plays" class="text-[11px] text-slate-500">ฟังจบแล้ว 0 รอบ</span>
+            <button onclick="navigateTo('fans')" class="text-xs text-brand-400 hover:underline font-medium">ดูตารางอันดับแฟนคลับ →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Releases & Latest MV Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Latest Tracks (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+              <i class="fa-solid fa-compact-disc text-brand-neon"></i>
+              <span>เพลงยอดนิยมของ TILLIP</span>
+            </h2>
+            <button onclick="navigateTo('music')" class="text-sm text-brand-400 hover:text-brand-300 font-medium">ดูทั้งหมด →</button>
+          </div>
+          <div id="home-tracks-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Featured MV & Latest News (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                <i class="fa-brands fa-youtube text-rose-500"></i>
+                <span>MV แนะนำล่าสุด</span>
+              </h2>
+              <button onclick="navigateTo('music')" class="text-sm text-brand-400 hover:text-brand-300 font-medium">โรงหนัง MV →</button>
+            </div>
+            <div id="home-featured-mv" class="glass-card rounded-2xl overflow-hidden group cursor-pointer" onclick="navigateTo('music')">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Latest Announcements -->
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-bullhorn text-amber-400"></i>
+                <span>ประกาศล่าสุดจากวง</span>
+              </h3>
+              <button onclick="navigateTo('notifications')" class="text-xs text-slate-400 hover:text-white">ดูทั้งหมด</button>
+            </div>
+            <div id="home-latest-news" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MUSIC & MV SECTION -->
+    <section id="view-music" class="hidden space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-brand-400">TILLIP DISCOGRAPHY & CINEMA</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-white mt-1">ฟังเพลง & รับชม Music Video</h1>
+          <p class="text-slate-400 text-sm mt-1">ทุกวินาทีที่คุณเปิดฟังเพลงหรือดู MV ระบบจะสะสมคะแนนเพื่อเลื่อนยศแฟนคลับให้อัตโนมัติ</p>
+        </div>
+        <div class="flex items-center gap-2 bg-dark-800 p-1.5 rounded-xl border border-white/10 w-fit">
+          <button onclick="switchMediaTab('all')" id="tab-media-all" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition">ทั้งหมด</button>
+          <button onclick="switchMediaTab('songs')" id="tab-media-songs" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">เพลง (Audio)</button>
+          <button onclick="switchMediaTab('mvs')" id="tab-media-mvs" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">มิวสิกวิดีโอ (MV)</button>
+        </div>
+      </div>
+
+      <!-- MV Theater Container -->
+      <div id="mv-theater-wrapper" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+            <span>TILLIP MV Theater</span>
+          </h2>
+          <span id="mv-watching-status" class="text-xs text-emerald-400 hidden items-center gap-1.5 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+            <i class="fa-solid fa-wave-square"></i> กำลังนับเวลาชม MV สะสมยศ...
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Main Video Screen (8 cols) -->
+          <div class="lg:col-span-8 glass-card rounded-2xl overflow-hidden border border-white/10">
+            <div id="mv-player-container" class="aspect-video bg-black relative flex items-center justify-center">
+              <!-- Video / Iframe injected here -->
+            </div>
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span id="current-mv-tag" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-400">OFFICIAL MV</span>
+                <h3 id="current-mv-title" class="text-xl font-bold text-white mt-1.5">เลือก MV เพื่อรับชม</h3>
+                <p id="current-mv-desc" class="text-sm text-slate-400 mt-1">คลิกเลือกมิวสิกวิดีโอจากรายการด้านขวา</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span id="current-mv-views" class="text-xs text-slate-400 bg-white/5 px-3 py-2 rounded-xl border border-white/10">
+                  <i class="fa-regular fa-eye mr-1"></i> 0 ครั้ง
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MV Playlist (4 cols) -->
+          <div class="lg:col-span-4 glass-card rounded-2xl p-4 flex flex-col max-h-[500px]">
+            <h3 class="font-bold text-white text-sm uppercase tracking-wider text-slate-300 px-2 pb-3 border-b border-white/10">รายการ Music Video (<span id="mv-count-label">0</span>)</h3>
+            <div id="mv-playlist-container" class="flex-1 overflow-y-auto space-y-2.5 pt-3 pr-1">
+              <!-- MV items injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Audio Discography List -->
+      <div id="audio-discography-wrapper" class="space-y-4 pt-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-headphones text-brand-400"></i>
+            <span>ซิงเกิลและอัลบั้มทั้งหมด (Official Audio)</span>
+          </h2>
+          <span class="text-xs text-slate-400">คลิกที่เพลงเพื่อเล่นบนแถบเครื่องเล่นด้านล่าง</span>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 text-xs uppercase tracking-wider text-slate-400 bg-white/[0.02]">
+                  <th class="py-3.5 px-4 w-12 text-center">#</th>
+                  <th class="py-3.5 px-4">ชื่อเพลง / ศิลปิน</th>
+                  <th class="py-3.5 px-4 hidden sm:table-cell">อัลบั้ม / ปี</th>
+                  <th class="py-3.5 px-4 hidden md:table-cell">ยอดฟังในเว็บ</th>
+                  <th class="py-3.5 px-4 text-right">เล่นเพลง</th>
+                </tr>
+              </thead>
+              <tbody id="full-tracks-tbody" class="divide-y divide-white/5 text-sm">
+                <!-- Tracks injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMBERS SECTION -->
+    <section id="view-members" class="hidden space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-brand-neon">THE ARTISTS BEHIND TILLIP</span>
+        <h1 class="text-3xl sm:text-5xl font-black text-white">สมาชิกวง TILLIP</h1>
+        <p class="text-slate-400 text-sm sm:text-base">ทำความรู้จักกับสมาชิกทั้ง 4 คน ผู้สร้างสรรค์เอกลักษณ์ทางดนตรีของวง TILLIP</p>
+      </div>
+
+      <div id="members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Members injected by JS -->
+      </div>
+    </section>
+
+    <!-- 4. HISTORY / BIOGRAPHY SECTION -->
+    <section id="view-history" class="hidden space-y-10">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/10 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-brand-400">OUR JOURNEY & STORY</span>
+        <h1 id="history-main-title" class="text-3xl sm:text-5xl font-black text-white mt-2 mb-6">ประวัติความเป็นมาของวง TILLIP</h1>
+        <div id="history-main-content" class="text-slate-300 leading-relaxed space-y-4 text-sm sm:text-base max-w-4xl whitespace-pre-line">
+          <!-- Main bio injected by JS -->
+        </div>
+      </div>
+
+      <!-- Milestones Timeline -->
+      <div class="space-y-6">
+        <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+          <i class="fa-solid fa-timeline text-brand-neon"></i>
+          <span>เส้นทางแห่งความสำเร็จ (Timeline)</span>
+        </h2>
+        <div id="history-timeline-list" class="relative border-l-2 border-brand-500/40 ml-4 sm:ml-6 space-y-8 pl-6 sm:pl-8 py-2">
+          <!-- Timeline milestones injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAN RANKS & LEADERBOARD SECTION -->
+    <section id="view-fans" class="hidden space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-brand-neon">TILLIP FAN CLUB SYSTEM</span>
+          <h1 class="text-3xl sm:text-4xl font-black text-white mt-1">ระบบยศแฟนคลับ & ทำเนียบผู้ฟังสูงสุด</h1>
+          <p class="text-slate-400 text-sm mt-1">ยิ่งเปิดฟังเพลงและรับชม MV ของวง TILLIP มากเท่าไหร่ ยศของคุณจะอัปเกรดอัตโนมัติพร้อมป้ายสัญลักษณ์พิเศษ</p>
+        </div>
+        <div id="fans-login-cta">
+          <!-- Injected if guest -->
+        </div>
+      </div>
+
+      <!-- Rank Tiers Showcase -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5 border border-slate-700/60">
+          <div class="text-3xl mb-2">🎧</div>
+          <h3 class="font-bold text-white">Newcomer Listener</h3>
+          <p class="text-xs text-brand-400 font-semibold mt-0.5">0 - 2 นาที (เริ่มต้น)</p>
+          <p class="text-xs text-slate-400 mt-2">ผู้ฟังหน้าใหม่ที่ก้าวเข้าสู่โลกดนตรีของ TILLIP</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border border-cyan-500/40">
+          <div class="text-3xl mb-2">🎵</div>
+          <h3 class="font-bold text-cyan-300">TILLIP Supporter</h3>
+          <p class="text-xs text-cyan-400 font-semibold mt-0.5">ครบ 3 นาทีขึ้นไป</p>
+          <p class="text-xs text-slate-400 mt-2">ผู้สนับสนุนตัวจริงที่คอยติดตามผลงานเพลงอย่างต่อเนื่อง</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border border-purple-500/50">
+          <div class="text-3xl mb-2">🔥</div>
+          <h3 class="font-bold text-purple-300">Die-Hard Fan</h3>
+          <p class="text-xs text-purple-400 font-semibold mt-0.5">ครบ 10 นาทีขึ้นไป</p>
+          <p class="text-xs text-slate-400 mt-2">แฟนพันธุ์แท้ที่ร้องตามได้ทุกท่อนและซัพพอร์ตทุกซิงเกิล</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border border-amber-400/60 bg-gradient-to-br from-amber-500/10 to-purple-900/20">
+          <div class="text-3xl mb-2">👑</div>
+          <h3 class="font-bold text-amber-300">TILLIP VIP Legend</h3>
+          <p class="text-xs text-amber-400 font-semibold mt-0.5">ครบ 30 นาทีขึ้นไป</p>
+          <p class="text-xs text-slate-400 mt-2">ตำนานแฟนคลับระดับสูงสุดของวง TILLIP</p>
+        </div>
+      </div>
+
+      <!-- Leaderboard Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+          <h2 class="font-bold text-white text-lg flex items-center gap-2">
+            <i class="fa-solid fa-trophy text-amber-400"></i>
+            <span>อันดับแฟนคลับยอดนักฟัง (Top Listeners)</span>
+          </h2>
+          <span class="text-xs text-slate-400">อัปเดตแบบ Real-time</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-xs uppercase text-slate-400 bg-white/[0.02]">
+                <th class="py-3.5 px-5 w-16">อันดับ</th>
+                <th class="py-3.5 px-5">ชื่อแฟนคลับ</th>
+                <th class="py-3.5 px-5">ยศปัจจุบัน</th>
+                <th class="py-3.5 px-5 text-right">เวลาฟังสะสม</th>
+                <th class="py-3.5 px-5 text-right">จำนวนรอบ</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody" class="divide-y divide-white/5 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NOTIFICATIONS & NEWS SECTION -->
+    <section id="view-notifications" class="hidden space-y-6 max-w-4xl mx-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-5">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-brand-400">OFFICIAL UPDATES</span>
+          <h1 class="text-3xl font-black text-white mt-1">การแจ้งเตือน & ข่าวสารวง TILLIP</h1>
+        </div>
+        <button onclick="markAllNotificationsRead()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 transition">
+          <i class="fa-solid fa-check-double mr-1.5 text-brand-400"></i>อ่านทั้งหมดแล้ว
+        </button>
+      </div>
+
+      <div id="notifications-full-list" class="space-y-4">
+        <!-- Notifications injected by JS -->
+      </div>
+    </section>
+
+    <!-- 7. ADMIN PANEL SECTION (Protected: Only visible when logged in as tillip2026) -->
+    <section id="view-admin" class="hidden space-y-8">
+      <!-- Admin Header & Storage Info -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-dark-800 to-brand-900/20">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">
+              <i class="fa-solid fa-crown"></i>
+              <span>ADMINISTRATOR CONTROL CENTER</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black text-white">ระบบจัดการเว็บไซต์ทางการ TILLIP</h1>
+            <p class="text-slate-300 text-sm mt-1">
+              ใช้ฐานข้อมูลความจุสูง <strong class="text-emerald-400">IndexedDB Unlimited Storage</strong> รองรับการอัปโหลดไฟล์เพลง MP3/WAV, คลิปวิดีโอ MV และรูปภาพได้ไม่จำกัด พร้อมบันทึกถาวรในเบราว์เซอร์
+            </p>
+          </div>
+
+          <!-- Backup / Export / Import Controls -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="exportFullBackup()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-download"></i>
+              <span>สำรองข้อมูลเว็บ (Export JSON)</span>
+            </button>
+            <label class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold cursor-pointer transition flex items-center gap-2 border border-white/10">
+              <i class="fa-solid fa-upload"></i>
+              <span>กู้คืนข้อมูล (Import)</span>
+              <input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Storage Meter -->
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div class="flex items-center gap-4">
+            <span class="text-slate-400">สถานะฐานข้อมูล: <strong class="text-emerald-400">เชื่อมต่อ IndexedDB พร้อมใช้งาน (ไม่จำกัดขนาดไฟล์)</strong></span>
+            <span id="admin-storage-usage" class="px-2.5 py-1 rounded-lg bg-dark-950 text-slate-300 border border-white/10">กำลังคำนวณพื้นที่...</span>
+          </div>
+          <span class="text-amber-300/90"><i class="fa-solid fa-circle-check mr-1"></i>ทุกการเปลี่ยนแปลงจะถูกบันทึกทันที</span>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Navigation Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+        <button onclick="switchAdminTab('branding')" id="admintab-branding" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-dark-950 transition">🎨 โลโก้ & หน้าหลัก</button>
+        <button onclick="switchAdminTab('songs')" id="admintab-songs" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition">🎵 จัดการเพลง (ไม่จำกัดไฟล์)</button>
+        <button onclick="switchAdminTab('mvs')" id="admintab-mvs" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition">🎬 จัดการ MV & วิดีโอ</button>
+        <button onclick="switchAdminTab('members')" id="admintab-members" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition">🎸 จัดการสมาชิกวง</button>
+        <button onclick="switchAdminTab('history')" id="admintab-history" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition">📖 แก้ไขประวัติวง</button>
+        <button onclick="switchAdminTab('notifs')" id="admintab-notifs" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition">🔔 ประกาศแจ้งเตือน</button>
+      </div>
+
+      <!-- TAB 1: BRANDING & LOGO SETTINGS -->
+      <div id="admin-panel-branding" class="admin-panel space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-6">
+          <h2 class="text-xl font-bold text-white border-b border-white/10 pb-3">ตั้งค่าโลโก้วง & หน้าหลัก (Logo & Hero Settings)</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Logo Config -->
+            <div class="space-y-4">
+              <label class="block text-sm font-semibold text-slate-200">โลโก้เว็บไซต์วง (อัปโหลดรูปภาพ หรือ ใส่ลิงก์ URL)</label>
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-2xl bg-dark-950 border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+                  <img id="admin-logo-preview" src="" class="w-full h-full object-cover hidden" />
+                  <span id="admin-logo-preview-text" class="font-black text-2xl text-brand-400">TL</span>
+                </div>
+                <div class="space-y-2 flex-1">
+                  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold cursor-pointer transition">
+                    <i class="fa-solid fa-image"></i>
+                    <span>อัปโหลดไฟล์โลโก้ใหม่</span>
+                    <input type="file" accept="image/*" onchange="handleAdminLogoUpload(event)" class="hidden" />
+                  </label>
+                  <button type="button" onclick="clearAdminLogo()" class="ml-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 text-xs font-medium transition">ลบรูปโลโก้</button>
+                  <input type="text" id="admin-logo-url-input" placeholder="หรือวางลิงก์ URL รูปโลโก้ที่นี่..." class="w-full px-3.5 py-2 rounded-xl bg-dark-950 border border-white/10 text-sm text-white focus:border-brand-500 focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-slate-200 mb-1.5">ชื่อแบรนด์บนแถบเมนู (Band Name)</label>
+                <input type="text" id="admin-brand-name-input" value="TILLIP" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm focus:border-brand-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Hero Config -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-200 mb-1.5">หัวข้อหลักหน้าแรก (Hero Title)</label>
+                <input type="text" id="admin-hero-title-input" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm focus:border-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-200 mb-1.5">คำโปรยหน้าแรก (Hero Subtitle)</label>
+                <textarea id="admin-hero-subtitle-input" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm focus:border-brand-500 focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-200 mb-1.5">ภาพพื้นหลังหน้าแรก (อัปโหลด หรือ URL)</label>
+                <div class="flex gap-2">
+                  <input type="text" id="admin-hero-img-input" placeholder="URL รูปแบนเนอร์..." class="flex-1 px-3.5 py-2 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+                  <label class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-upload"></i><span>อัปโหลด</span>
+                    <input type="file" accept="image/*" onchange="handleAdminHeroImgUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex justify-end">
+            <button onclick="saveBrandingSettings()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-dark-950 font-black text-sm shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>บันทึกการตั้งค่าโลโก้และหน้าหลัก</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANAGE SONGS (UNLIMITED FILE EMBEDDING) -->
+      <div id="admin-panel-songs" class="admin-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <h2 class="text-xl font-bold text-white border-b border-white/10 pb-3">เพิ่มเพลงใหม่เข้าสู่ระบบ (รองรับไฟล์เสียง MP3/WAV/OGG ไม่จำกัด หรือ ลิงก์ URL)</h2>
+          <form onsubmit="handleAddSong(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">ชื่อเพลง *</label>
+              <input type="text" id="song-title-input" required placeholder="เช่น คืนที่ดาวเต็มฟ้า (TILLIP Ver.)" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">อัลบั้ม / ปีที่ปล่อย</label>
+              <input type="text" id="song-album-input" placeholder="เช่น Single 2026" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">ไฟล์เพลง (อัปโหลดจากเครื่องเก็บลง IndexedDB ไม่จำกัด)</label>
+              <input type="file" id="song-file-input" accept="audio/*" class="w-full px-3 py-2 rounded-xl bg-dark-950 border border-white/10 text-slate-300 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-600 file:text-white file:font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">หรือ ลิงก์ไฟล์เสียง (Direct Audio URL .mp3)</label>
+              <input type="text" id="song-url-input" placeholder="https://example.com/song.mp3" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">รูปปกเพลง (อัปโหลดรูปภาพ หรือ ใส่ลิงก์ URL)</label>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input type="file" id="song-cover-file-input" accept="image/*" class="sm:w-1/2 px-3 py-2 rounded-xl bg-dark-950 border border-white/10 text-slate-300 text-xs file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-white/10 file:text-white" />
+                <input type="text" id="song-cover-url-input" placeholder="หรือวาง URL รูปปกเพลง..." class="sm:w-1/2 px-4 py-2 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+              </div>
+            </div>
+            <div class="md:col-span-2 flex justify-end pt-2">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-brand-neon text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i>
+                <span>เพิ่มเพลงและบันทึกลงฐานข้อมูล</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Songs Admin List -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-white text-lg">รายการเพลงทั้งหมดในระบบ (<span id="admin-song-count">0</span>)</h3>
+          <div id="admin-songs-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: MANAGE MVs & VIDEOS -->
+      <div id="admin-panel-mvs" class="admin-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <h2 class="text-xl font-bold text-white border-b border-white/10 pb-3">เพิ่ม Music Video ใหม่ (รองรับไฟล์วิดีโอ MP4/WebM ไม่จำกัด หรือ YouTube URL / Embed)</h2>
+          <form onsubmit="handleAddMV(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">ชื่อ Music Video *</label>
+              <input type="text" id="mv-title-input" required placeholder="เช่น TILLIP - แสงสุดท้าย [Official MV]" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">ป้ายกำกับ (Tag)</label>
+              <input type="text" id="mv-tag-input" value="OFFICIAL MV" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">อัปโหลดไฟล์วิดีโอ MV (MP4/WebM เก็บลง IndexedDB ไม่จำกัด)</label>
+              <input type="file" id="mv-file-input" accept="video/*" class="w-full px-3 py-2 rounded-xl bg-dark-950 border border-white/10 text-slate-300 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-rose-600 file:text-white file:font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">หรือ ลิงก์ YouTube / ลิงก์วิดีโอโดยตรง</label>
+              <input type="text" id="mv-url-input" placeholder="เช่น https://www.youtube.com/watch?v=... หรือ .mp4" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">คำอธิบาย MV</label>
+              <input type="text" id="mv-desc-input" placeholder="รายละเอียดเบื้องหลังการถ่ายทำ หรือเครดิตเพลง..." class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div class="md:col-span-2 flex justify-end pt-2">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center gap-2">
+                <i class="fa-solid fa-film"></i>
+                <span>เพิ่ม MV และบันทึกลงฐานข้อมูล</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-white text-lg">รายการ MV ทั้งหมด (<span id="admin-mv-count">0</span>)</h3>
+          <div id="admin-mvs-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: MANAGE MEMBERS -->
+      <div id="admin-panel-members" class="admin-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <h2 class="text-xl font-bold text-white border-b border-white/10 pb-3">เพิ่ม / แก้ไข สมาชิกวง TILLIP</h2>
+          <form onsubmit="handleAddMember(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">ชื่อในวงการ (Stage Name) *</label>
+              <input type="text" id="member-name-input" required placeholder="เช่น PEE (พี)" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">ตำแหน่งในวง (Position) *</label>
+              <input type="text" id="member-role-input" required placeholder="เช่น Lead Vocalist & Guitar" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">รูปโปรไฟล์สมาชิก (อัปโหลดไฟล์)</label>
+              <input type="file" id="member-file-input" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-dark-950 border border-white/10 text-slate-300 text-xs file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-brand-600 file:text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">หรือ ลิงก์รูปภาพสมาชิก (URL)</label>
+              <input type="text" id="member-url-input" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">ประวัติย่อ / คติประจำใจ / Instagram</label>
+              <input type="text" id="member-bio-input" placeholder="เช่น ผู้ก่อตั้งวงและแต่งทำนองหลัก | IG: @tillip_official" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            </div>
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>เพิ่มสมาชิกวง</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="admin-members-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- TAB 5: MANAGE HISTORY -->
+      <div id="admin-panel-history" class="admin-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <h2 class="text-xl font-bold text-white border-b border-white/10 pb-3">แก้ไขประวัติความเป็นมาของวง TILLIP</h2>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">หัวข้อหน้าประวัติวง</label>
+            <input type="text" id="admin-history-title-input" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">เนื้อหาประวัติวงฉบับเต็ม</label>
+            <textarea id="admin-history-body-input" rows="6" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm leading-relaxed"></textarea>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="saveHistoryMain()" class="px-6 py-2.5 rounded-xl bg-amber-500 text-dark-950 font-bold text-sm hover:opacity-95 transition">บันทึกเนื้อหาประวัติวง</button>
+          </div>
+        </div>
+
+        <!-- Add Timeline Milestone -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-white text-lg">เพิ่มเหตุการณ์สำคัญใน Timeline</h3>
+          <form onsubmit="handleAddTimeline(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="text" id="timeline-year-input" required placeholder="ปี / ช่วงเวลา (เช่น 2026)" class="px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            <input type="text" id="timeline-title-input" required placeholder="ชื่อเหตุการณ์ (เช่น ปล่อยอัลบั้มเต็มชุดแรก)" class="px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            <input type="text" id="timeline-desc-input" required placeholder="รายละเอียดเหตุการณ์..." class="px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+            <div class="md:col-span-3 flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs">เพิ่มลง Timeline</button>
+            </div>
+          </form>
+          <div id="admin-timeline-list" class="space-y-2 pt-3 border-t border-white/10"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: MANAGE NOTIFICATIONS -->
+      <div id="admin-panel-notifs" class="admin-panel hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h2 class="text-xl font-bold text-white border-b border-white/10 pb-3">ส่งประกาศแจ้งเตือนใหม่ถึงแฟนคลับทุกคน</h2>
+          <form onsubmit="handleAddNotification(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-300 mb-1">หัวข้อประกาศ *</label>
+                <input type="text" id="notif-title-input" required placeholder="เช่น ประกาศตารางทัวร์คอนเสิร์ต TILLIP LIVE 2026!" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">ประเภทแจ้งเตือน</label>
+                <select id="notif-type-input" class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm">
+                  <option value="release">🎵 ซิงเกิล / MV ใหม่</option>
+                  <option value="tour">🎤 คอนเสิร์ต / อีเวนต์</option>
+                  <option value="news">📢 ประกาศจากวง</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">รายละเอียดประกาศ *</label>
+              <textarea id="notif-body-input" required rows="3" placeholder="พิมพ์รายละเอียดข่าวสาร..." class="w-full px-4 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-white text-sm"></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-brand-neon text-white font-bold text-sm shadow-lg">เผยแพร่การแจ้งเตือนทันที</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <h3 class="font-bold text-white">ประวัติการแจ้งเตือนทั้งหมด</h3>
+          <div id="admin-notifs-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= LOGIN / REGISTER MODAL (Optional Login) ================= -->
+  <div id="auth-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-white/15 shadow-2xl relative">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-slate-400 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-neon mx-auto flex items-center justify-center text-white font-black text-xl mb-3 shadow-lg">TL</div>
+        <h2 id="auth-modal-title" class="text-2xl font-black text-white">เข้าสู่ระบบ TILLIP</h2>
+        <p class="text-xs text-slate-400 mt-1">ไม่บังคับล็อกอินสำหรับการเข้าชมทั่วไป • ล็อกอินเพื่อบันทึกยศแฟนคลับหรือจัดการหลังบ้าน</p>
+      </div>
+
+      <!-- Switch Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-dark-950 border border-white/10 mb-6">
+        <button id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-brand-600 text-white transition">เข้าสู่ระบบ (Login)</button>
+        <button id="auth-tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">สมัครแฟนคลับ (Register)</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">ชื่อผู้ใช้ (Username)</label>
+          <input type="text" id="login-username" required placeholder="กรอก Username ของคุณ" class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-white/10 text-white text-sm focus:border-brand-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">รหัสผ่าน (Password)</label>
+          <input type="password" id="login-password" required placeholder="กรอกรหัสผ่าน" class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-white/10 text-white text-sm focus:border-brand-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-neon hover:opacity-95 text-white font-bold text-sm shadow-lg transition">
+          เข้าสู่ระบบทันที
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">ตั้งชื่อผู้ใช้ (Username)</label>
+          <input type="text" id="reg-username" required placeholder="เช่น fanclub_tillip" class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-white/10 text-white text-sm focus:border-brand-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">ชื่อที่แสดงบนทำเนียบยศ (Display Name)</label>
+          <input type="text" id="reg-displayname" required placeholder="เช่น น้องมิ้นต์ รักวง TILLIP" class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-white/10 text-white text-sm focus:border-brand-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">ตั้งรหัสผ่าน (Password)</label>
+          <input type="password" id="reg-password" required placeholder="อย่างน้อย 4 ตัวอักษร" class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-white/10 text-white text-sm focus:border-brand-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-brand-600 hover:opacity-95 text-white font-bold text-sm shadow-lg transition">
+          สมัครสมาชิกแฟนคลับฟรี
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-white/10 text-center">
+        <button onclick="closeAuthModal()" class="text-xs text-slate-400 hover:text-white underline">เข้าชมเว็บไซต์ต่อโดยไม่ล็อกอิน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY BOTTOM AUDIO PLAYER ================= -->
+  <div id="sticky-player" class="fixed bottom-0 inset-x-0 z-50 glass-nav border-t border-white/15 px-4 py-3 shadow-2xl">
+    <audio id="global-audio-element" preload="metadata"></audio>
+    
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      
+      <!-- Current Track Info -->
+      <div class="flex items-center gap-3 w-full sm:w-1/3">
+        <div class="relative w-12 h-12 rounded-xl overflow-hidden bg-dark-800 border border-white/10 shrink-0">
+          <img id="player-cover" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/200x200/1e1e2e/a78bfa?text=TILLIP'" class="w-full h-full object-cover" />
+          <div id="player-eq" class="paused absolute inset-0 bg-black/45 flex items-end justify-center gap-0.5 p-2.5">
+            <span class="eq-bar w-1 bg-brand-neon rounded-full"></span>
+            <span class="eq-bar w-1 bg-brand-400 rounded-full"></span>
+            <span class="eq-bar w-1 bg-cyan-400 rounded-full"></span>
+            <span class="eq-bar w-1 bg-brand-neon rounded-full"></span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <h4 id="player-title" class="font-bold text-white text-sm truncate">เลือกเพลงเพื่อเริ่มฟัง</h4>
+            <span id="player-tracking-badge" class="hidden sm:inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> นับยศ
+            </span>
+          </div>
+          <p id="player-artist" class="text-xs text-slate-400 truncate">TILLIP Official</p>
+        </div>
+      </div>
+
+      <!-- Playback Controls & Seek Bar -->
+      <div class="flex flex-col items-center w-full sm:w-1/3">
+        <div class="flex items-center gap-5">
+          <button onclick="prevTrack()" class="text-slate-300 hover:text-white transition p-1.5" title="เพลงก่อนหน้า">
+            <i class="fa-solid fa-backward-step text-base"></i>
+          </button>
+          <button onclick="togglePlayPause()" id="player-play-btn" class="w-10 h-10 rounded-full bg-gradient-to-r from-brand-500 to-brand-neon text-white flex items-center justify-center shadow-lg hover:scale-105 transition">
+            <i class="fa-solid fa-play text-sm ml-0.5"></i>
+          </button>
+          <button onclick="nextTrack()" class="text-slate-300 hover:text-white transition p-1.5" title="เพลงถัดไป">
+            <i class="fa-solid fa-forward-step text-base"></i>
+          </button>
+        </div>
+        <div class="w-full flex items-center gap-2.5 mt-1.5">
+          <span id="player-current-time" class="text-[11px] text-slate-400 w-9 text-right font-mono">0:00</span>
+          <input type="range" id="player-seek-bar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)" class="flex-1" />
+          <span id="player-duration" class="text-[11px] text-slate-400 w-9 font-mono">0:00</span>
+        </div>
+      </div>
+
+      <!-- Volume & Rank Mini Pill -->
+      <div class="hidden sm:flex items-center justify-end gap-4 w-1/3">
+        <div onclick="navigateTo('fans')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2 transition" title="คลิกเพื่อดูยศแฟนคลับของคุณ">
+          <span id="player-rank-icon" class="text-sm">🎧</span>
+          <div class="text-left">
+            <span id="player-rank-name" class="block text-[11px] font-bold text-brand-300 leading-none">Newcomer</span>
+            <span id="player-listen-seconds" class="block text-[10px] text-slate-400 mt-0.5">สะสม 0 วิ</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 w-24">
+          <i class="fa-solid fa-volume-high text-xs text-slate-400"></i>
+          <input type="range" id="player-volume" min="0" max="1" step="0.05" value="0.85" oninput="setVolume(this.value)" class="w-full" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. INDEXEDDB UNLIMITED STORAGE ENGINE
+     * ============================================================================
+     * ใช้ IndexedDB เพื่อเก็บข้อมูลทั้งหมดของเว็บไซต์ รวมถึงไฟล์เพลง MP3/WAV,
+     * คลิปวิดีโอ MV และรูปภาพความละเอียดสูงแบบไม่จำกัดพื้นที่ 5MB เหมือน LocalStorage
+     */
+    const DB_NAME = 'TILLIP_OFFICIAL_DB_V1';
+    const DB_VERSION = 1;
+    const STORE_STATE = 'site_state';
+    const STORE_BLOBS = 'media_blobs';
+
+    let dbInstance = null;
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_STATE)) {
+            db.createObjectStore(STORE_STATE, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(STORE_BLOBS)) {
+            db.createObjectStore(STORE_BLOBS, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        request.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function saveMediaBlob(id, fileOrDataUrl) {
+      const db = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_BLOBS, 'readwrite');
+        tx.objectStore(STORE_BLOBS).put({ id, data: fileOrDataUrl, updatedAt: Date.now() });
+        tx.oncomplete = () => resolve(id);
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function getMediaBlobUrl(id) {
+      if (!id) return null;
+      if (id.startsWith('http://') || id.startsWith('https://') || id.startsWith('data:')) return id;
+      const db = await openDatabase();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_BLOBS, 'readonly');
+        const req = tx.objectStore(STORE_BLOBS).get(id);
+        req.onsuccess = () => {
+          if (req.result && req.result.data) {
+            if (req.result.data instanceof Blob) {
+              resolve(URL.createObjectURL(req.result.data));
+            } else {
+              resolve(req.result.data);
+            }
+          } else {
+            resolve(null);
+          }
+        };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function persistSiteState() {
+      const db = await openDatabase();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_STATE, 'readwrite');
+        tx.objectStore(STORE_STATE).put({ id: 'main_config', payload: appState });
+        tx.oncomplete = () => {
+          updateStorageUsageDisplay();
+          resolve();
+        };
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function loadSiteState() {
+      const db = await openDatabase();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_STATE, 'readonly');
+        const req = tx.objectStore(STORE_STATE).get('main_config');
+        req.onsuccess = () => resolve(req.result ? req.result.payload : null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function updateStorageUsageDisplay() {
+      const el = document.getElementById('admin-storage-usage');
+      if (!el) return;
+      if (navigator.storage && navigator.storage.estimate) {
+        const est = await navigator.storage.estimate();
+        const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(2);
+        const quotaGB = ((est.quota || 0) / (1024 * 1024 * 1024)).toFixed(1);
+        el.textContent = `พื้นที่ใช้งาน: ${usedMB} MB / โควต้าเบราว์เซอร์สูงสุด ${quotaGB} GB`;
+      } else {
+        el.textContent = 'พื้นที่ใช้งาน: IndexedDB Active';
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. DEFAULT OFFICIAL DATA FOR BAND "TILLIP"
+     * ============================================================================
+     */
+    const DEFAULT_STATE = {
+      branding: {
+        bandName: 'TILLIP',
+        logoMediaId: '',
+        heroTitle: 'WE ARE TILLIP',
+        heroSubtitle: 'ยินดีต้อนรับสู่เว็บไซต์อย่างเป็นทางการของวง TILLIP รับฟังซิงเกิลล่าสุด รับชม Music Video และสะสมชั่วโมงการฟังเพื่อปลดล็อกยศแฟนคลับระดับตำนาน',
+        heroImgMediaId: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=80'
+      },
+      songs: [
+        {
+          id: 'song_1',
+          title: 'คืนที่ดาวพราวแสง (Starlight Night)',
+          album: 'TILLIP First Chapter • 2026',
+          coverMediaId: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=80',
+          audioMediaId: 'synth://starlight', // Built-in WebAudio ambient synth fallback + supports real MP3
+          plays: 1420
+        },
+        {
+          id: 'song_2',
+          title: 'แค่เธอหันมา (Just Look Back)',
+          album: 'Single • 2026',
+          coverMediaId: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=500&q=80',
+          audioMediaId: 'synth://lookback',
+          plays: 985
+        },
+        {
+          id: 'song_3',
+          title: 'จังหวะหัวใจ TILLIP (Heartbeat)',
+          album: 'Special Edition • 2026',
+          coverMediaId: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=500&q=80',
+          audioMediaId: 'synth://heartbeat',
+          plays: 760
+        }
+      ],
+      mvs: [
+        {
+          id: 'mv_1',
+          title: 'TILLIP - คืนที่ดาวพราวแสง (Starlight Night) [Official MV]',
+          tag: 'NEW RELEASE',
+          desc: 'มิวสิกวิดีโออย่างเป็นทางการซิงเกิลเปิดตัวของวง TILLIP ถ่ายทำด้วยระบบ 4K Cinematic',
+          videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+          views: 3420
+        },
+        {
+          id: 'mv_2',
+          title: 'TILLIP - แค่เธอหันมา (Live Session @ Bangkok)',
+          tag: 'LIVE SESSION',
+          desc: 'บันทึกการแสดงสดสุดพิเศษจากห้องซ้อมของวง TILLIP',
+          videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+          views: 1890
+        }
+      ],
+      members: [
+        {
+          id: 'mem_1',
+          name: 'PEE (พี)',
+          role: 'Lead Vocal & Rhythm Guitar',
+          photoMediaId: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+          bio: 'นักร้องนำและผู้ก่อตั้งวง TILLIP ผู้ถ่ายทอดอารมณ์เพลงผ่านเสียงร้องที่เป็นเอกลักษณ์'
+        },
+        {
+          id: 'mem_2',
+          name: 'KAI (ไค)',
+          role: 'Lead Guitar & Synthesizer',
+          photoMediaId: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+          bio: 'มือกีตาร์โซโล่และผู้ออกแบบซาวด์ดนตรี Modern Pop-Rock ของวง'
+        },
+        {
+          id: 'mem_3',
+          name: 'MIN (มิน)',
+          role: 'Bass Guitar & Backing Vocal',
+          photoMediaId: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+          bio: 'มือเบสสาวผู้สร้างจังหวะ Groove ที่หนักแน่นและมีเสน่ห์บนเวที'
+        },
+        {
+          id: 'mem_4',
+          name: 'JAY (เจย์)',
+          role: 'Drums & Percussion',
+          photoMediaId: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+          bio: 'มือกลองพลังล้นผู้ขับเคลื่อนทุกจังหวะการแสดงสดของ TILLIP'
+        }
+      ],
+      history: {
+        title: 'ประวัติความเป็นมาของวง TILLIP',
+        content: `วง TILLIP ก่อตั้งขึ้นจากการรวมตัวของนักดนตรีรุ่นใหม่ 4 คนที่มีความหลงใหลในดนตรี Modern Pop-Rock และ Synth-Wave โดยชื่อวง "TILLIP" มาจากคำว่า "Till Lip" ที่สื่อถึงบทเพลงที่ยังคงติดอยู่ที่ริมฝีปากและอยู่ในความทรงจำของผู้ฟังเสมอ\n\nนับตั้งแต่ก้าวแรกในห้องซ้อมเล็กๆ จนถึงการปล่อยซิงเกิลอย่างเป็นทางการในปี 2026 วง TILLIP มุ่งมั่นสร้างสรรค์ผลงานที่เข้าถึงความรู้สึกของคนรุ่นใหม่ ผสมผสานเมโลดี้ที่ติดหูเข้ากับซาวด์ดนตรีร่วมสมัย`,
+        timeline: [
+          { id: 'tl_1', year: '2024', title: 'จุดเริ่มต้นของ TILLIP', desc: 'สมาชิกทั้ง 4 คนพบกันและเริ่มแต่งเพลงเดโม่แรกในห้องซ้อม' },
+          { id: 'tl_2', title: 'เปิดตัวซิงเกิลแรก "คืนที่ดาวพราวแสง"', year: '2025', desc: 'ปล่อยผลงานแรกสู่สาธารณะและได้รับกระแสตอบรับอย่างอบอุ่นจากแฟนเพลง' },
+          { id: 'tl_3', year: '2026', title: 'เปิดเว็บไซต์ทางการ TILLIP Official Portal', desc: 'สร้างคอมมูนิตี้สำหรับแฟนคลับ พร้อมระบบสะสมยอดฟังและปล่อยอัลบั้มเต็ม' }
+        ]
+      },
+      notifications: [
+        {
+          id: 'notif_1',
+          type: 'release',
+          title: '🎉 ยินดีต้อนรับสู่เว็บไซต์ทางการของวง TILLIP!',
+          body: 'เปิดให้แฟนคลับทุกคนเข้าฟังเพลง ดู MV และสะสมชั่วโมงการฟังเพื่อเลื่อนยศ VIP Legend ได้แล้ววันนี้',
+          date: '3 ธ.ค. 2026',
+          read: false
+        },
+        {
+          id: 'notif_2',
+          type: 'tour',
+          title: '🎤 ประกาศเตรียมพบกับ TILLIP LIVE SHOWCASE 2026',
+          body: 'เตรียมตัวให้พร้อมสำหรับคอนเสิร์ตเปิดอัลบั้มเต็มรูปแบบเร็วๆ นี้ ติดตามรายละเอียดได้ทางหน้าแจ้งเตือน',
+          date: '1 ธ.ค. 2026',
+          read: false
+        }
+      ],
+      users: [
+        { username: 'starlight_fan', displayName: 'NongPloy_TILLIP', password: '123', listenSeconds: 2150, playsCount: 48 },
+        { username: 'rocker_bkk', displayName: 'Kenji_Music', password: '123', listenSeconds: 780, playsCount: 19 },
+        { username: 'tillip_lover', displayName: 'Mina_Supporter', password: '123', listenSeconds: 260, playsCount: 7 }
+      ]
+    };
+
+    let appState = null;
+    let currentUser = null; // null = Guest, or user object { username, displayName, isAdmin, listenSeconds, playsCount }
+    let guestStats = { listenSeconds: 0, playsCount: 0 };
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let currentMVId = null;
+    let mvWatchTimer = null;
+
+    // Built-in Web Audio Synth Engine (So demo songs play real soothing music even before Admin uploads MP3s)
+    let synthCtx = null;
+    let synthInterval = null;
+    let synthElapsed = 0;
+    const SYNTH_DURATION = 90; // 1:30 demo track length
+
+    /**
+     * ============================================================================
+     * 3. RANK SYSTEM LOGIC (ตรวจจับการฟังเพลงและเลื่อนยศอัตโนมัติ)
+     * ============================================================================
+     */
+    const RANK_TIERS = [
+      { minSec: 0, maxSec: 180, name: 'Newcomer Listener', icon: '🎧', color: 'text-slate-300', bg: 'bg-slate-800 border-white/10' },
+      { minSec: 180, maxSec: 600, name: 'TILLIP Supporter', icon: '🎵', color: 'text-cyan-300', bg: 'bg-cyan-500/20 border-cyan-500/40' },
+      { minSec: 600, maxSec: 1800, name: 'Die-Hard Fan', icon: '🔥', color: 'text-purple-300', bg: 'bg-purple-500/20 border-purple-500/40' },
+      { minSec: 1800, maxSec: Infinity, name: 'TILLIP VIP Legend', icon: '👑', color: 'text-amber-300', bg: 'bg-amber-500/20 border-amber-400/50' }
+    ];
+
+    function calculateRank(seconds) {
+      for (let i = RANK_TIERS.length - 1; i >= 0; i--) {
+        if (seconds >= RANK_TIERS[i].minSec) {
+          const current = RANK_TIERS[i];
+          const next = RANK_TIERS[i + 1] || null;
+          let progressPct = 100;
+          let progressLabel = `${seconds} วินาที (ยศสูงสุดแล้ว!)`;
+          if (next) {
+            const range = next.minSec - current.minSec;
+            const gained = seconds - current.minSec;
+            progressPct = Math.min(100, Math.round((gained / range) * 100));
+            progressLabel = `${seconds} / ${next.minSec} วินาที (สู่ ${next.name})`;
+          }
+          return { ...current, next, progressPct, progressLabel };
+        }
+      }
+      return RANK_TIERS[0];
+    }
+
+    function addListeningSeconds(sec = 1) {
+      const prevSec = currentUser ? currentUser.listenSeconds : guestStats.listenSeconds;
+      const prevRank = calculateRank(prevSec);
+
+      if (currentUser && !currentUser.isAdmin) {
+        currentUser.listenSeconds += sec;
+        const uIdx = appState.users.findIndex(u => u.username === currentUser.username);
+        if (uIdx !== -1) appState.users[uIdx].listenSeconds = currentUser.listenSeconds;
+        localStorage.setItem('tillip_session_user', JSON.stringify(currentUser));
+        if (currentUser.listenSeconds % 10 === 0) persistSiteState();
+      } else if (!currentUser) {
+        guestStats.listenSeconds += sec;
+        localStorage.setItem('tillip_guest_stats', JSON.stringify(guestStats));
+      }
+
+      const newSec = currentUser ? currentUser.listenSeconds : guestStats.listenSeconds;
+      const newRank = calculateRank(newSec);
+
+      if (newRank.name !== prevRank.name && (!currentUser || !currentUser.isAdmin)) {
+        showToast(`🎉 ยินดีด้วย! คุณเลื่อนยศเป็น "${newRank.icon} ${newRank.name}" แล้ว!`, 'success');
+      }
+      updateRankUI();
+    }
+
+    function incrementPlayCount() {
+      if (currentUser && !currentUser.isAdmin) {
+        currentUser.playsCount += 1;
+        const uIdx = appState.users.findIndex(u => u.username === currentUser.username);
+        if (uIdx !== -1) appState.users[uIdx].playsCount = currentUser.playsCount;
+        localStorage.setItem('tillip_session_user', JSON.stringify(currentUser));
+        persistSiteState();
+      } else if (!currentUser) {
+        guestStats.playsCount += 1;
+        localStorage.setItem('tillip_guest_stats', JSON.stringify(guestStats));
+      }
+      updateRankUI();
+    }
+
+    function updateRankUI() {
+      const sec = currentUser ? (currentUser.listenSeconds || 0) : guestStats.listenSeconds;
+      const plays = currentUser ? (currentUser.playsCount || 0) : guestStats.playsCount;
+      const rank = calculateRank(sec);
+
+      // Home Banner
+      document.getElementById('home-user-badge-icon').textContent = currentUser?.isAdmin ? '🛡️' : rank.icon;
+      document.getElementById('home-user-name').textContent = currentUser
+        ? (currentUser.isAdmin ? 'Admin TILLIP (ผู้ดูแลระบบสูงสุด)' : currentUser.displayName)
+        : 'ผู้เยี่ยมชมทั่วไป (Guest Listener)';
+      
+      const pill = document.getElementById('home-user-rank-pill');
+      pill.textContent = currentUser?.isAdmin ? 'OFFICIAL ADMIN' : rank.name;
+      pill.className = `px-2.5 py-0.5 rounded-full text-xs font-bold border ${currentUser?.isAdmin ? 'bg-amber-500/20 text-amber-300 border-amber-400/40' : rank.bg + ' ' + rank.color}`;
+
+      document.getElementById('home-rank-progress-text').textContent = rank.progressLabel;
+      document.getElementById('home-rank-progress-bar').style.width = `${rank.progressPct}%`;
+      document.getElementById('home-total-plays').textContent = `ฟังจบแล้ว ${plays} รอบ • เวลาสะสม ${formatDurationThai(sec)}`;
+
+      // Mini Player Pill
+      document.getElementById('player-rank-icon').textContent = currentUser?.isAdmin ? '🛡️' : rank.icon;
+      document.getElementById('player-rank-name').textContent = currentUser?.isAdmin ? 'ADMIN' : rank.name;
+      document.getElementById('player-listen-seconds').textContent = `สะสม ${sec} วิ`;
+
+      renderLeaderboard();
+    }
+
+    function formatDurationThai(sec) {
+      if (sec < 60) return `${sec} วินาที`;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m} นาที ${s} วินาที`;
+    }
+
+    /**
+     * ============================================================================
+     * 4. AUTHENTICATION SYSTEM (Optional Login + Admin tillip2026 / Pee_0808579910)
+     * ============================================================================
+     */
+    function openAuthModal(mode = 'login') {
+      switchAuthMode(mode);
+      document.getElementById('auth-modal').classList.remove('hidden');
+      document.getElementById('auth-modal').classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('flex');
+    }
+
+    function switchAuthMode(mode) {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabReg = document.getElementById('auth-tab-register');
+      const title = document.getElementById('auth-modal-title');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        tabLogin.className = 'py-2 rounded-lg text-xs font-bold bg-brand-600 text-white transition';
+        tabReg.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        title.textContent = 'เข้าสู่ระบบ TILLIP';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabReg.className = 'py-2 rounded-lg text-xs font-bold bg-brand-600 text-white transition';
+        tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        title.textContent = 'สมัครสมาชิกแฟนคลับ';
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      // Check Specific Admin Credentials: tillip2026 / Pee_0808579910
+      if (username === 'tillip2026' && password === 'Pee_0808579910') {
+        currentUser = {
+          username: 'tillip2026',
+          displayName: 'Admin TILLIP',
+          isAdmin: true,
+          listenSeconds: 0,
+          playsCount: 0
+        };
+        localStorage.setItem('tillip_session_user', JSON.stringify(currentUser));
+        closeAuthModal();
+        updateAuthUI();
+        showToast('ยินดีต้อนรับ Admin TILLIP! เข้าสู่โหมดจัดการระบบเรียบร้อย', 'success');
+        navigateTo('admin');
+        return;
+      }
+
+      // Check Fan Club Users
+      const found = appState.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+      if (found) {
+        currentUser = { ...found, isAdmin: false };
+        localStorage.setItem('tillip_session_user', JSON.stringify(currentUser));
+        closeAuthModal();
+        updateAuthUI();
+        showToast(`เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับ ${found.displayName}`, 'success');
+      } else {
+        showToast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง', 'error');
+      }
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim();
+      const displayName = document.getElementById('reg-displayname').value.trim();
+      const password = document.getElementById('reg-password').value;
+
+      if (username.toLowerCase() === 'tillip2026' || appState.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        showToast('ชื่อผู้ใช้นี้ถูกใช้งานแล้ว กรุณาใช้ชื่ออื่น', 'error');
+        return;
+      }
+
+      const newUser = {
+        username,
+        displayName,
+        password,
+        listenSeconds: guestStats.listenSeconds, // Carry over guest listening progress!
+        playsCount: guestStats.playsCount
+      };
+
+      appState.users.push(newUser);
+      await persistSiteState();
+
+      currentUser = { ...newUser, isAdmin: false };
+      localStorage.setItem('tillip_session_user', JSON.stringify(currentUser));
+      closeAuthModal();
+      updateAuthUI();
+      showToast(`สมัครสมาชิกแฟนคลับสำเร็จ! โอนยอดฟังสะสม ${newUser.listenSeconds} วินาทีเข้าบัญชีเรียบร้อย`, 'success');
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('tillip_session_user');
+      updateAuthUI();
+      navigateTo('home');
+      showToast('ออกจากระบบเรียบร้อย (คุณยังสามารถฟังเพลงและดู MV ต่อได้ทันที)', 'info');
+    }
+
+    function updateAuthUI() {
+      const headerArea = document.getElementById('auth-header-area');
+      const adminNavBtn = document.getElementById('nav-admin-btn');
+      const mobileAdminBtn = document.getElementById('mobile-admin-btn');
+      const fansCta = document.getElementById('fans-login-cta');
+
+      if (currentUser) {
+        const rank = calculateRank(currentUser.listenSeconds || 0);
+        headerArea.innerHTML = `
+          <div class="flex items-center gap-2">
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">
+              <span>${currentUser.isAdmin ? '🛡️' : rank.icon}</span>
+              <span class="text-xs font-bold text-white max-w-[110px] truncate">${escapeHtml(currentUser.displayName)}</span>
+            </div>
+            <button onclick="logoutUser()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold border border-rose-500/30 transition" title="ออกจากระบบ">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+        `;
+        if (fansCta) fansCta.innerHTML = '';
+      } else {
+        headerArea.innerHTML = `
+          <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-neon hover:opacity-90 text-white text-sm font-semibold shadow-lg transition flex items-center gap-2">
+            <i class="fa-regular fa-user"></i>
+            <span class="hidden sm:inline">เข้าสู่ระบบ</span>
+          </button>
+        `;
+        if (fansCta) {
+          fansCta.innerHTML = `
+            <button onclick="openAuthModal('register')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-neon text-white text-xs font-bold shadow-lg hover:opacity-95 transition">
+              สมัครสมาชิกเพื่อบันทึกยศของคุณ
+            </button>
+          `;
+        }
+      }
+
+      if (currentUser && currentUser.isAdmin) {
+        adminNavBtn.classList.remove('hidden');
+        adminNavBtn.classList.add('flex');
+        mobileAdminBtn.classList.remove('hidden');
+      } else {
+        adminNavBtn.classList.add('hidden');
+        adminNavBtn.classList.remove('flex');
+        mobileAdminBtn.classList.add('hidden');
+      }
+
+      updateRankUI();
+    }
+
+    /**
+     * ============================================================================
+     * 5. MUSIC PLAYER & BUILT-IN SYNTH / AUDIO FILE ENGINE
+     * ============================================================================
+     */
+    const audioEl = document.getElementById('global-audio-element');
+    let trackingInterval = null;
+
+    function startTrackingTimer() {
+      if (trackingInterval) clearInterval(trackingInterval);
+      trackingInterval = setInterval(() => {
+        if (isPlaying) {
+          addListeningSeconds(1);
+        }
+      }, 1000);
+    }
+
+    function stopSynthAudio() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+      if (synthCtx) {
+        synthCtx.close().catch(() => {});
+        synthCtx = null;
+      }
+    }
+
+    function startSynthAudio(seedType) {
+      stopSynthAudio();
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        synthCtx = new AudioContext();
+        const chords = seedType === 'synth://lookback'
+          ? [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]]
+          : [[293.66, 369.99, 440.00], [246.94, 293.66, 369.99], [196.00, 246.94, 293.66], [220.00, 277.18, 329.63]];
+        let step = 0;
+
+        const playChord = () => {
+          if (!synthCtx || !isPlaying) return;
+          const now = synthCtx.currentTime;
+          const chord = chords[step % chords.length];
+          chord.forEach((freq) => {
+            const osc = synthCtx.createOscillator();
+            const gain = synthCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.045, now + 0.3);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+            osc.connect(gain);
+            gain.connect(synthCtx.destination);
+            osc.start(now);
+            osc.stop(now + 1.9);
+          });
+          step++;
+        };
+
+        playChord();
+        synthInterval = setInterval(() => {
+          if (!isPlaying) return;
+          synthElapsed += 1;
+          if (synthElapsed % 2 === 0) playChord();
+          updateSeekUI(synthElapsed, SYNTH_DURATION);
+          if (synthElapsed >= SYNTH_DURATION) {
+            synthElapsed = 0;
+            onTrackEnded();
+          }
+        }, 1000);
+      } catch (err) {
+        console.warn('WebAudio unavailable:', err);
+      }
+    }
+
+    async function playTrackByIndex(idx) {
+      if (!appState.songs.length) {
+        showToast('ยังไม่มีเพลงในระบบ แอดมินสามารถเพิ่มเพลงได้ในหน้า Admin Panel', 'info');
+        return;
+      }
+      currentTrackIndex = (idx + appState.songs.length) % appState.songs.length;
+      const track = appState.songs[currentTrackIndex];
+
+      // Pause MV if playing
+      const mvVideo = document.querySelector('#mv-player-container video');
+      if (mvVideo) mvVideo.pause();
+
+      document.getElementById('player-title').textContent = track.title;
+      document.getElementById('player-artist').textContent = `TILLIP • ${track.album || 'Official Single'}`;
+
+      const coverUrl = await getMediaBlobUrl(track.coverMediaId) || 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=200&q=80';
+      document.getElementById('player-cover').src = coverUrl;
+
+      stopSynthAudio();
+      audioEl.pause();
+
+      if (track.audioMediaId && track.audioMediaId.startsWith('synth://')) {
+        audioEl.removeAttribute('src');
+        synthElapsed = 0;
+        isPlaying = true;
+        updatePlayerPlayStateUI(true);
+        startSynthAudio(track.audioMediaId);
+      } else {
+        const audioUrl = await getMediaBlobUrl(track.audioMediaId);
+        if (!audioUrl) {
+          showToast('ไม่พบไฟล์เสียงของเพลงนี้', 'error');
+          return;
+        }
+        audioEl.src = audioUrl;
+        audioEl.volume = document.getElementById('player-volume').value;
+        try {
+          await audioEl.play();
+          isPlaying = true;
+          updatePlayerPlayStateUI(true);
+        } catch (err) {
+          isPlaying = false;
+          updatePlayerPlayStateUI(false);
+        }
+      }
+
+      // Increment song play stats
+      track.plays = (track.plays || 0) + 1;
+      persistSiteState();
+      renderMusicLists();
+    }
+
+    function togglePlayPause() {
+      const track = appState.songs[currentTrackIndex];
+      if (!track) return;
+
+      if (track.audioMediaId && track.audioMediaId.startsWith('synth://')) {
+        if (!synthCtx && !isPlaying) {
+          playTrackByIndex(currentTrackIndex);
+          return;
+        }
+        isPlaying = !isPlaying;
+        updatePlayerPlayStateUI(isPlaying);
+        if (isPlaying && synthCtx && synthCtx.state === 'suspended') synthCtx.resume();
+        return;
+      }
+
+      if (!audioEl.src) {
+        playTrackByIndex(currentTrackIndex);
+        return;
+      }
+
+      if (audioEl.paused) {
+        audioEl.play();
+        isPlaying = true;
+      } else {
+        audioEl.pause();
+        isPlaying = false;
+      }
+      updatePlayerPlayStateUI(isPlaying);
+    }
+
+    function prevTrack() {
+      playTrackByIndex(currentTrackIndex - 1);
+    }
+
+    function nextTrack() {
+      playTrackByIndex(currentTrackIndex + 1);
+    }
+
+    function onTrackEnded() {
+      incrementPlayCount();
+      nextTrack();
+    }
+
+    function seekAudio(pct) {
+      const track = appState.songs[currentTrackIndex];
+      if (track && track.audioMediaId && track.audioMediaId.startsWith('synth://')) {
+        synthElapsed = Math.floor((pct / 100) * SYNTH_DURATION);
+        updateSeekUI(synthElapsed, SYNTH_DURATION);
+        return;
+      }
+      if (audioEl.duration) {
+        audioEl.currentTime = (pct / 100) * audioEl.duration;
+      }
+    }
+
+    function setVolume(val) {
+      audioEl.volume = val;
+    }
+
+    function updatePlayerPlayStateUI(playing) {
+      const btn = document.getElementById('player-play-btn');
+      const eq = document.getElementById('player-eq');
+      btn.innerHTML = playing
+        ? '<i class="fa-solid fa-pause text-sm"></i>'
+        : '<i class="fa-solid fa-play text-sm ml-0.5"></i>';
+      if (playing) eq.classList.remove('paused');
+      else eq.classList.add('paused');
+    }
+
+    function updateSeekUI(current, duration) {
+      const pct = duration > 0 ? (current / duration) * 100 : 0;
+      document.getElementById('player-seek-bar').value = pct;
+      document.getElementById('player-current-time').textContent = formatTimeMMSS(current);
+      document.getElementById('player-duration').textContent = formatTimeMMSS(duration);
+    }
+
+    function formatTimeMMSS(sec) {
+      if (!sec || isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      updateSeekUI(audioEl.currentTime, audioEl.duration);
+    });
+    audioEl.addEventListener('ended', onTrackEnded);
+
+    /**
+     * ============================================================================
+     * 6. MV THEATER ENGINE (YouTube Embed + Unlimited Uploaded MP4/WebM)
+     * ============================================================================
+     */
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+      const match = url.match(regExp);
+      return (match && match[2].length === 11) ? match[2] : null;
+    }
+
+    async function selectMV(mvId) {
+      const mv = appState.mvs.find(m => m.id === mvId);
+      if (!mv) return;
+      currentMVId = mvId;
+
+      // Pause audio player when watching MV
+      if (isPlaying) togglePlayPause();
+
+      const container = document.getElementById('mv-player-container');
+      document.getElementById('current-mv-tag').textContent = mv.tag || 'OFFICIAL MV';
+      document.getElementById('current-mv-title').textContent = mv.title;
+      document.getElementById('current-mv-desc').textContent = mv.desc || '';
+
+      mv.views = (mv.views || 0) + 1;
+      document.getElementById('current-mv-views').innerHTML = `<i class="fa-regular fa-eye mr-1"></i> ${mv.views.toLocaleString()} ครั้ง`;
+      persistSiteState();
+
+      if (mvWatchTimer) clearInterval(mvWatchTimer);
+      const statusBadge = document.getElementById('mv-watching-status');
+
+      if (mv.videoMediaId) {
+        const blobUrl = await getMediaBlobUrl(mv.videoMediaId);
+        container.innerHTML = `<video id="active-mv-video" src="${blobUrl}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
+        const vid = document.getElementById('active-mv-video');
+        vid.onplay = () => {
+          statusBadge.classList.remove('hidden');
+          statusBadge.classList.add('inline-flex');
+        };
+        vid.onpause = vid.onended = () => {
+          statusBadge.classList.add('hidden');
+          statusBadge.classList.remove('inline-flex');
+        };
+        vid.onended = () => incrementPlayCount();
+        mvWatchTimer = setInterval(() => {
+          if (vid && !vid.paused && !vid.ended) addListeningSeconds(1);
+        }, 1000);
+      } else if (mv.videoUrl) {
+        const ytId = extractYouTubeId(mv.videoUrl);
+        if (ytId) {
+          container.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" title="${escapeHtml(mv.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          statusBadge.classList.remove('hidden');
+          statusBadge.classList.add('inline-flex');
+          mvWatchTimer = setInterval(() => {
+            if (document.getElementById('view-music').classList.contains('hidden')) {
+              clearInterval(mvWatchTimer);
+              statusBadge.classList.add('hidden');
+              return;
+            }
+            addListeningSeconds(1);
+          }, 1000);
+        } else {
+          container.innerHTML = `<video id="active-mv-video" src="${escapeHtml(mv.videoUrl)}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
+          const vid = document.getElementById('active-mv-video');
+          mvWatchTimer = setInterval(() => {
+            if (vid && !vid.paused && !vid.ended) addListeningSeconds(1);
+          }, 1000);
+        }
+      }
+
+      renderMVPlaylist();
+    }
+
+    /**
+     * ============================================================================
+     * 7. RENDERING ALL UI SECTIONS
+     * ============================================================================
+     */
+    async function renderBranding() {
+      const b = appState.branding;
+      document.getElementById('nav-brand-name').textContent = b.bandName || 'TILLIP';
+      document.title = `${b.bandName || 'TILLIP'} | Official Band Website`;
+
+      const logoUrl = await getMediaBlobUrl(b.logoMediaId);
+      const navImg = document.getElementById('nav-logo-img');
+      const navFallback = document.getElementById('nav-logo-fallback');
+      const adminPreview = document.getElementById('admin-logo-preview');
+      const adminPreviewText = document.getElementById('admin-logo-preview-text');
+
+      if (logoUrl) {
+        navImg.src = logoUrl;
+        navImg.classList.remove('hidden');
+        navFallback.classList.add('hidden');
+        if (adminPreview) {
+          adminPreview.src = logoUrl;
+          adminPreview.classList.remove('hidden');
+          adminPreviewText.classList.add('hidden');
+        }
+      } else {
+        navImg.classList.add('hidden');
+        navFallback.classList.remove('hidden');
+        navFallback.textContent = (b.bandName || 'TL').substring(0, 2).toUpperCase();
+        if (adminPreview) {
+          adminPreview.classList.add('hidden');
+          adminPreviewText.classList.remove('hidden');
+          adminPreviewText.textContent = (b.bandName || 'TL').substring(0, 2).toUpperCase();
+        }
+      }
+
+      // Hero
+      const heroTitleEl = document.getElementById('hero-title');
+      if (b.heroTitle && b.heroTitle.includes('TILLIP')) {
+        heroTitleEl.innerHTML = escapeHtml(b.heroTitle).replace('TILLIP', '<span class="text-gradient">TILLIP</span>');
+      } else {
+        heroTitleEl.textContent = b.heroTitle || 'WE ARE TILLIP';
+      }
+      document.getElementById('hero-subtitle').textContent = b.heroSubtitle || '';
+
+      const heroImgUrl = await getMediaBlobUrl(b.heroImgMediaId);
+      if (heroImgUrl) document.getElementById('hero-banner-img').src = heroImgUrl;
+
+      // Sync Admin Inputs
+      document.getElementById('admin-brand-name-input').value = b.bandName || 'TILLIP';
+      document.getElementById('admin-hero-title-input').value = b.heroTitle || '';
+      document.getElementById('admin-hero-subtitle-input').value = b.heroSubtitle || '';
+      document.getElementById('admin-logo-url-input').value = (b.logoMediaId && b.logoMediaId.startsWith('http')) ? b.logoMediaId : '';
+      document.getElementById('admin-hero-img-input').value = (b.heroImgMediaId && b.heroImgMediaId.startsWith('http')) ? b.heroImgMediaId : '';
+    }
+
+    async function renderMusicLists() {
+      const homeList = document.getElementById('home-tracks-list');
+      const fullTbody = document.getElementById('full-tracks-tbody');
+      const adminList = document.getElementById('admin-songs-list');
+      document.getElementById('admin-song-count').textContent = appState.songs.length;
+
+      homeList.innerHTML = '';
+      fullTbody.innerHTML = '';
+      adminList.innerHTML = '';
+
+      for (let i = 0; i < appState.songs.length; i++) {
+        const s = appState.songs[i];
+        const coverUrl = await getMediaBlobUrl(s.coverMediaId) || 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=200&q=80';
+        const isCurrent = i === currentTrackIndex;
+
+        // Home Card
+        homeList.innerHTML += `
+          <div onclick="playTrackByIndex(${i})" class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-4 hover:border-brand-500/50 cursor-pointer transition group">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0">
+                <img src="${coverUrl}" onerror="this.src='https://placehold.co/200x200/1e1e2e/a78bfa?text=SONG'" class="w-full h-full object-cover group-hover:scale-110 transition" />
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                  <i class="fa-solid fa-play text-white text-sm"></i>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm sm:text-base truncate group-hover:text-brand-400 transition">${escapeHtml(s.title)}</h4>
+                <p class="text-xs text-slate-400 truncate">${escapeHtml(s.album || 'Single')} • ฟังแล้ว ${(s.plays || 0).toLocaleString()} ครั้ง</p>
+              </div>
+            </div>
+            <button class="w-9 h-9 rounded-full bg-white/5 group-hover:bg-brand-600 text-white flex items-center justify-center shrink-0 transition">
+              <i class="fa-solid fa-play text-xs ml-0.5"></i>
+            </button>
+          </div>
+        `;
+
+        // Full Table Row
+        fullTbody.innerHTML += `
+          <tr onclick="playTrackByIndex(${i})" class="hover:bg-white/[0.04] cursor-pointer transition ${isCurrent ? 'bg-brand-500/10' : ''}">
+            <td class="py-3.5 px-4 text-center font-mono text-xs text-slate-400">${i + 1}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+                <img src="${coverUrl}" onerror="this.src='https://placehold.co/100x100/1e1e2e/a78bfa?text=TL'" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+                <div>
+                  <div class="font-bold text-white">${escapeHtml(s.title)}</div>
+                  <div class="text-xs text-slate-400 sm:hidden">${escapeHtml(s.album || '')}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-slate-400 hidden sm:table-cell">${escapeHtml(s.album || '-')}</td>
+            <td class="py-3.5 px-4 text-slate-400 hidden md:table-cell">${(s.plays || 0).toLocaleString()} ครั้ง</td>
+            <td class="py-3.5 px-4 text-right">
+              <button class="px-3.5 py-1.5 rounded-xl bg-brand-600/20 hover:bg-brand-600 text-brand-300 hover:text-white text-xs font-bold transition">
+                <i class="fa-solid fa-play mr-1"></i> ฟังเพลง
+              </button>
+            </td>
+          </tr>
+        `;
+
+        // Admin Item
+        adminList.innerHTML += `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-dark-950 border border-white/10">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${coverUrl}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+              <div class="min-w-0">
+                <div class="font-bold text-white text-sm truncate">${escapeHtml(s.title)}</div>
+                <div class="text-xs text-slate-400 truncate">${escapeHtml(s.album || '')} • ${s.audioMediaId.startsWith('blob_') ? 'ไฟล์เสียงใน IndexedDB' : 'ลิงก์/เสียงระบบ'}</div>
+              </div>
+            </div>
+            <button onclick="deleteSong('${s.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold transition shrink-0">
+              <i class="fa-solid fa-trash"></i> ลบ
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function renderMVPlaylist() {
+      const playlistEl = document.getElementById('mv-playlist-container');
+      const homeFeaturedEl = document.getElementById('home-featured-mv');
+      const adminMvsList = document.getElementById('admin-mvs-list');
+      document.getElementById('mv-count-label').textContent = appState.mvs.length;
+      document.getElementById('admin-mv-count').textContent = appState.mvs.length;
+
+      playlistEl.innerHTML = '';
+      adminMvsList.innerHTML = '';
+
+      if (appState.mvs.length > 0) {
+        const first = appState.mvs[0];
+        homeFeaturedEl.innerHTML = `
+          <div class="relative aspect-video bg-dark-900 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80" />
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-black/30 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-rose-600/90 text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition">
+                <i class="fa-solid fa-play text-xl ml-1"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-3 left-4 right-4">
+              <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">${escapeHtml(first.tag || 'MV')}</span>
+              <h4 class="font-bold text-white text-sm sm:text-base mt-1 line-clamp-1">${escapeHtml(first.title)}</h4>
+            </div>
+          </div>
+        `;
+      }
+
+      appState.mvs.forEach((mv) => {
+        const active = mv.id === currentMVId;
+        playlistEl.innerHTML += `
+          <div onclick="selectMV('${mv.id}')" class="p-3 rounded-xl cursor-pointer transition border ${active ? 'bg-brand-600/20 border-brand-500' : 'bg-white/[0.03] border-white/5 hover:bg-white/10'}">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-play text-xs"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] font-bold text-rose-400 uppercase">${escapeHtml(mv.tag || 'MV')}</span>
+                <h4 class="font-bold text-white text-xs sm:text-sm line-clamp-2 mt-0.5">${escapeHtml(mv.title)}</h4>
+                <span class="text-[11px] text-slate-400 mt-1 block">${(mv.views || 0).toLocaleString()} ครั้ง</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        adminMvsList.innerHTML += `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-dark-950 border border-white/10">
+            <div class="min-w-0">
+              <div class="font-bold text-white text-sm truncate">${escapeHtml(mv.title)}</div>
+              <div class="text-xs text-slate-400">${mv.videoMediaId ? 'ไฟล์วิดีโอใน IndexedDB' : escapeHtml(mv.videoUrl || '')}</div>
+            </div>
+            <button onclick="deleteMV('${mv.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold transition shrink-0">
+              <i class="fa-solid fa-trash"></i> ลบ
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    async function renderMembers() {
+      const grid = document.getElementById('members-grid');
+      const adminGrid = document.getElementById('admin-members-list');
+      grid.innerHTML = '';
+      adminGrid.innerHTML = '';
+
+      for (const m of appState.members) {
+        const photoUrl = await getMediaBlobUrl(m.photoMediaId) || 'https://placehold.co/500x600/151520/a78bfa?text=TILLIP';
+        grid.innerHTML += `
+          <div class="glass-card rounded-3xl overflow-hidden group border border-white/10 hover:border-brand-500/50 transition">
+            <div class="aspect-[4/5] overflow-hidden relative bg-dark-900">
+              <img src="${photoUrl}" onerror="this.src='https://placehold.co/500x600/151520/a78bfa?text=MEMBER'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-600/80 backdrop-blur-md text-white text-[11px] font-bold">${escapeHtml(m.role)}</span>
+                <h3 class="text-2xl font-black text-white mt-1.5">${escapeHtml(m.name)}</h3>
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(m.bio || '')}</p>
+            </div>
+          </div>
+        `;
+
+        adminGrid.innerHTML += `
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${photoUrl}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm truncate">${escapeHtml(m.name)}</h4>
+                <p class="text-xs text-brand-400 truncate">${escapeHtml(m.role)}</p>
+              </div>
+            </div>
+            <button onclick="deleteMember('${m.id}')" class="w-full py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold transition">ลบสมาชิก</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderHistory() {
+      const h = appState.history;
+      document.getElementById('history-main-title').textContent = h.title;
+      document.getElementById('history-main-content').textContent = h.content;
+
+      document.getElementById('admin-history-title-input').value = h.title;
+      document.getElementById('admin-history-body-input').value = h.content;
+
+      const listEl = document.getElementById('history-timeline-list');
+      const adminListEl = document.getElementById('admin-timeline-list');
+      listEl.innerHTML = '';
+      adminListEl.innerHTML = '';
+
+      h.timeline.forEach((item) => {
+        listEl.innerHTML += `
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-brand-neon border-4 border-dark-950 shadow"></span>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-brand-500/20 text-brand-300 text-xs font-bold mb-1.5">${escapeHtml(item.year)}</span>
+            <h3 class="text-lg font-bold text-white">${escapeHtml(item.title)}</h3>
+            <p class="text-sm text-slate-400 mt-1">${escapeHtml(item.desc)}</p>
+          </div>
+        `;
+
+        adminListEl.innerHTML += `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-dark-950 border border-white/10">
+            <div>
+              <span class="text-xs font-bold text-brand-400 mr-2">[${escapeHtml(item.year)}]</span>
+              <span class="text-sm font-bold text-white">${escapeHtml(item.title)}</span>
+            </div>
+            <button onclick="deleteTimeline('${item.id}')" class="text-xs text-rose-400 hover:underline">ลบ</button>
+          </div>
+        `;
+      });
+    }
+
+    function renderNotifications() {
+      const unreadCount = appState.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      badge.textContent = unreadCount;
+      badge.classList.toggle('hidden', unreadCount === 0);
+
+      const homeNews = document.getElementById('home-latest-news');
+      const fullList = document.getElementById('notifications-full-list');
+      const adminList = document.getElementById('admin-notifs-list');
+
+      homeNews.innerHTML = '';
+      fullList.innerHTML = '';
+      adminList.innerHTML = '';
+
+      appState.notifications.slice(0, 2).forEach(n => {
+        homeNews.innerHTML += `
+          <div onclick="navigateTo('notifications')" class="p-3 rounded-xl bg-white/[0.03] hover:bg-white/10 cursor-pointer transition border border-white/5">
+            <div class="flex justify-between items-center text-[11px] text-slate-400 mb-1">
+              <span class="text-brand-400 font-semibold">${n.type === 'tour' ? '🎤 CONCERT' : n.type === 'release' ? '🎵 RELEASE' : '📢 NEWS'}</span>
+              <span>${escapeHtml(n.date)}</span>
+            </div>
+            <h4 class="font-bold text-white text-xs sm:text-sm line-clamp-1">${escapeHtml(n.title)}</h4>
+          </div>
+        `;
+      });
+
+      appState.notifications.forEach(n => {
+        fullList.innerHTML += `
+          <div class="glass-card rounded-2xl p-5 border ${n.read ? 'border-white/10 opacity-85' : 'border-brand-500/50 bg-brand-500/5'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${n.type === 'tour' ? 'bg-amber-500/20 text-amber-300' : 'bg-brand-500/20 text-brand-300'}">
+                ${n.type === 'tour' ? '🎤 คอนเสิร์ต / ทัวร์' : n.type === 'release' ? '🎵 ซิงเกิล / MV' : '📢 ประกาศทางการ'}
+              </span>
+              <span class="text-xs text-slate-400">${escapeHtml(n.date)}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">${escapeHtml(n.title)}</h3>
+            <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">${escapeHtml(n.body)}</p>
+          </div>
+        `;
+
+        adminList.innerHTML += `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-dark-950 border border-white/10">
+            <div class="min-w-0">
+              <div class="font-bold text-white text-sm truncate">${escapeHtml(n.title)}</div>
+              <div class="text-xs text-slate-400">${escapeHtml(n.date)}</div>
+            </div>
+            <button onclick="deleteNotification('${n.id}')" class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold">ลบ</button>
+          </div>
+        `;
+      });
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboard-tbody');
+      if (!tbody) return;
+
+      // Combine registered users + current guest if active
+      const allFans = [...appState.users];
+      if (!currentUser && guestStats.listenSeconds > 0) {
+        allFans.push({
+          username: 'guest_you',
+          displayName: 'คุณ (ผู้เยี่ยมชมปัจจุบัน)',
+          listenSeconds: guestStats.listenSeconds,
+          playsCount: guestStats.playsCount
+        });
+      }
+
+      allFans.sort((a, b) => (b.listenSeconds || 0) - (a.listenSeconds || 0));
+
+      tbody.innerHTML = allFans.map((fan, idx) => {
+        const rank = calculateRank(fan.listenSeconds || 0);
+        const isMe = (currentUser && currentUser.username === fan.username) || (!currentUser && fan.username === 'guest_you');
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        return `
+          <tr class="${isMe ? 'bg-brand-500/15' : 'hover:bg-white/[0.02]'} transition">
+            <td class="py-3.5 px-5 font-black text-base">${medal}</td>
+            <td class="py-3.5 px-5 font-bold text-white">
+              ${escapeHtml(fan.displayName)}
+              ${isMe ? '<span class="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-brand-neon text-white">คุณ</span>' : ''}
+            </td>
+            <td class="py-3.5 px-5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${rank.bg} ${rank.color}">
+                <span>${rank.icon}</span>
+                <span>${rank.name}</span>
+              </span>
+            </td>
+            <td class="py-3.5 px-5 text-right font-mono text-xs text-slate-300">${formatDurationThai(fan.listenSeconds || 0)}</td>
+            <td class="py-3.5 px-5 text-right font-mono text-xs text-slate-400">${fan.playsCount || 0} รอบ</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * 8. ADMIN PANEL ACTIONS (Save Changes, Unlimited Uploads, Backup/Restore)
+     * ============================================================================
+     */
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-panel-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition';
+      });
+      document.getElementById(`admintab-${tabName}`).className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-dark-950 transition';
+    }
+
+    async function handleAdminLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const blobId = 'blob_logo_' + Date.now();
+      await saveMediaBlob(blobId, file);
+      appState.branding.logoMediaId = blobId;
+      await persistSiteState();
+      await renderBranding();
+      showToast('อัปโหลดและเปลี่ยนโลโก้วง TILLIP เรียบร้อยแล้ว!', 'success');
+    }
+
+    async function clearAdminLogo() {
+      appState.branding.logoMediaId = '';
+      await persistSiteState();
+      await renderBranding();
+      showToast('รีเซ็ตโลโก้กลับเป็นตัวอักษรเริ่มต้นแล้ว', 'info');
+    }
+
+    async function handleAdminHeroImgUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const blobId = 'blob_hero_' + Date.now();
+      await saveMediaBlob(blobId, file);
+      appState.branding.heroImgMediaId = blobId;
+      await persistSiteState();
+      await renderBranding();
+      showToast('เปลี่ยนภาพแบนเนอร์หน้าหลักเรียบร้อย!', 'success');
+    }
+
+    async function saveBrandingSettings() {
+      appState.branding.bandName = document.getElementById('admin-brand-name-input').value.trim() || 'TILLIP';
+      appState.branding.heroTitle = document.getElementById('admin-hero-title-input').value.trim();
+      appState.branding.heroSubtitle = document.getElementById('admin-hero-subtitle-input').value.trim();
+
+      const logoUrlInput = document.getElementById('admin-logo-url-input').value.trim();
+      if (logoUrlInput) appState.branding.logoMediaId = logoUrlInput;
+
+      const heroUrlInput = document.getElementById('admin-hero-img-input').value.trim();
+      if (heroUrlInput) appState.branding.heroImgMediaId = heroUrlInput;
+
+      await persistSiteState();
+      await renderBranding();
+      showToast('บันทึกการตั้งค่าโลโก้และหน้าหลักถาวรเรียบร้อย!', 'success');
+    }
+
+    async function handleAddSong(e) {
+      e.preventDefault();
+      const title = document.getElementById('song-title-input').value.trim();
+      const album = document.getElementById('song-album-input').value.trim() || 'Single 2026';
+      const audioFile = document.getElementById('song-file-input').files[0];
+      const audioUrl = document.getElementById('song-url-input').value.trim();
+      const coverFile = document.getElementById('song-cover-file-input').files[0];
+      const coverUrl = document.getElementById('song-cover-url-input').value.trim();
+
+      if (!audioFile && !audioUrl) {
+        showToast('กรุณาอัปโหลดไฟล์เพลง (MP3/WAV) หรือใส่ลิงก์ไฟล์เสียง', 'error');
+        return;
+      }
+
+      showToast('กำลังบันทึกไฟล์เพลงลงฐานข้อมูลไม่จำกัด...', 'info');
+
+      let audioMediaId = audioUrl;
+      if (audioFile) {
+        audioMediaId = 'blob_song_' + Date.now();
+        await saveMediaBlob(audioMediaId, audioFile);
+      }
+
+      let coverMediaId = coverUrl || 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=80';
+      if (coverFile) {
+        coverMediaId = 'blob_cover_' + Date.now();
+        await saveMediaBlob(coverMediaId, coverFile);
+      }
+
+      appState.songs.unshift({
+        id: 'song_' + Date.now(),
+        title,
+        album,
+        coverMediaId,
+        audioMediaId,
+        plays: 0
+      });
+
+      await persistSiteState();
+      await renderMusicLists();
+      e.target.reset();
+      showToast(`เพิ่มเพลง "${title}" ลงเว็บไซต์เรียบร้อย!`, 'success');
+    }
+
+    async function deleteSong(id) {
+      openConfirmDialog('ลบเพลงออกจากระบบ', 'คุณต้องการลบเพลงนี้ออกจากเว็บไซต์ทางการใช่หรือไม่?', async () => {
+        appState.songs = appState.songs.filter(s => s.id !== id);
+        await persistSiteState();
+        await renderMusicLists();
+        showToast('ลบเพลงเรียบร้อยแล้ว', 'info');
+      });
+    }
+
+    async function handleAddMV(e) {
+      e.preventDefault();
+      const title = document.getElementById('mv-title-input').value.trim();
+      const tag = document.getElementById('mv-tag-input').value.trim() || 'OFFICIAL MV';
+      const desc = document.getElementById('mv-desc-input').value.trim();
+      const videoFile = document.getElementById('mv-file-input').files[0];
+      const videoUrl = document.getElementById('mv-url-input').value.trim();
+
+      if (!videoFile && !videoUrl) {
+        showToast('กรุณาอัปโหลดไฟล์วิดีโอ MV หรือใส่ลิงก์ YouTube / MP4', 'error');
+        return;
+      }
+
+      showToast('กำลังบันทึกวิดีโอ MV ลงฐานข้อมูล IndexedDB...', 'info');
+
+      let videoMediaId = null;
+      if (videoFile) {
+        videoMediaId = 'blob_mv_' + Date.now();
+        await saveMediaBlob(videoMediaId, videoFile);
+      }
+
+      appState.mvs.unshift({
+        id: 'mv_' + Date.now(),
+        title,
+        tag,
+        desc,
+        videoMediaId,
+        videoUrl: videoFile ? '' : videoUrl,
+        views: 0
+      });
+
+      await persistSiteState();
+      renderMVPlaylist();
+      selectMV(appState.mvs[0].id);
+      e.target.reset();
+      showToast(`เพิ่ม MV "${title}" สำเร็จ!`, 'success');
+    }
+
+    async function deleteMV(id) {
+      openConfirmDialog('ลบ Music Video', 'ยืนยันการลบ MV นี้ออกจากระบบ?', async () => {
+        appState.mvs = appState.mvs.filter(m => m.id !== id);
+        await persistSiteState();
+        renderMVPlaylist();
+        showToast('ลบ MV เรียบร้อยแล้ว', 'info');
+      });
+    }
+
+    async function handleAddMember(e) {
+      e.preventDefault();
+      const name = document.getElementById('member-name-input').value.trim();
+      const role = document.getElementById('member-role-input').value.trim();
+      const bio = document.getElementById('member-bio-input').value.trim();
+      const file = document.getElementById('member-file-input').files[0];
+      const url = document.getElementById('member-url-input').value.trim();
+
+      let photoMediaId = url || 'https://placehold.co/500x600/151520/a78bfa?text=' + encodeURIComponent(name);
+      if (file) {
+        photoMediaId = 'blob_mem_' + Date.now();
+        await saveMediaBlob(photoMediaId, file);
+      }
+
+      appState.members.push({
+        id: 'mem_' + Date.now(),
+        name,
+        role,
+        photoMediaId,
+        bio
+      });
+
+      await persistSiteState();
+      await renderMembers();
+      e.target.reset();
+      showToast(`เพิ่มสมาชิก "${name}" เรียบร้อย!`, 'success');
+    }
+
+    async function deleteMember(id) {
+      openConfirmDialog('ลบข้อมูลสมาชิก', 'ต้องการลบสมาชิกคนนี้ออกจากหน้าแนะนำวงใช่หรือไม่?', async () => {
+        appState.members = appState.members.filter(m => m.id !== id);
+        await persistSiteState();
+        await renderMembers();
+        showToast('ลบข้อมูลสมาชิกเรียบร้อย', 'info');
+      });
+    }
+
+    async function saveHistoryMain() {
+      appState.history.title = document.getElementById('admin-history-title-input').value.trim();
+      appState.history.content = document.getElementById('admin-history-body-input').value.trim();
+      await persistSiteState();
+      renderHistory();
+      showToast('บันทึกประวัติความเป็นมาของวงเรียบร้อย!', 'success');
+    }
+
+    async function handleAddTimeline(e) {
+      e.preventDefault();
+      const year = document.getElementById('timeline-year-input').value.trim();
+      const title = document.getElementById('timeline-title-input').value.trim();
+      const desc = document.getElementById('timeline-desc-input').value.trim();
+
+      appState.history.timeline.push({ id: 'tl_' + Date.now(), year, title, desc });
+      await persistSiteState();
+      renderHistory();
+      e.target.reset();
+      showToast('เพิ่มเหตุการณ์ลงใน Timeline เรียบร้อย!', 'success');
+    }
+
+    async function deleteTimeline(id) {
+      appState.history.timeline = appState.history.timeline.filter(t => t.id !== id);
+      await persistSiteState();
+      renderHistory();
+    }
+
+    async function handleAddNotification(e) {
+      e.preventDefault();
+      const title = document.getElementById('notif-title-input').value.trim();
+      const type = document.getElementById('notif-type-input').value;
+      const body = document.getElementById('notif-body-input').value.trim();
+      const nowStr = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      appState.notifications.unshift({
+        id: 'notif_' + Date.now(),
+        type,
+        title,
+        body,
+        date: nowStr,
+        read: false
+      });
+
+      await persistSiteState();
+      renderNotifications();
+      e.target.reset();
+      showToast('เผยแพร่ประกาศแจ้งเตือนใหม่เรียบร้อย!', 'success');
+    }
+
+    async function deleteNotification(id) {
+      appState.notifications = appState.notifications.filter(n => n.id !== id);
+      await persistSiteState();
+      renderNotifications();
+    }
+
+    async function markAllNotificationsRead() {
+      appState.notifications.forEach(n => n.read = true);
+      await persistSiteState();
+      renderNotifications();
+      showToast('ทำเครื่องหมายอ่านแจ้งเตือนทั้งหมดแล้ว', 'info');
+    }
+
+    // Export / Import Backup JSON
+    function exportFullBackup() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TILLIP_Official_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สำรองข้อมูลเว็บไซต์เรียบร้อย!', 'success');
+    }
+
+    function importFullBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.branding && parsed.songs) {
+            appState = parsed;
+            await persistSiteState();
+            await renderAllSections();
+            showToast('กู้คืนข้อมูลเว็บไซต์ทั้งหมดสำเร็จ!', 'success');
+          } else {
+            showToast('รูปแบบไฟล์สำรองข้อมูลไม่ถูกต้อง', 'error');
+          }
+        } catch (err) {
+          showToast('เกิดข้อผิดพลาดในการอ่านไฟล์ JSON', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /**
+     * ============================================================================
+     * 9. NAVIGATION & UI HELPERS (Toasts, Confirm Dialogs, Responsive Menus)
+     * ============================================================================
+     */
+    function navigateTo(viewName) {
+      if (viewName === 'admin' && (!currentUser || !currentUser.isAdmin)) {
+        showToast('เฉพาะแอดมินวง TILLIP เท่านั้นที่เข้าถึงหน้านี้ได้', 'error');
+        openAuthModal('login');
+        return;
+      }
+
+      const views = ['home', 'music', 'members', 'history', 'fans', 'notifications', 'admin'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === 'admin') return;
+        if (btn.dataset.nav === viewName) {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-bold text-white bg-white/10 transition';
+        } else {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition';
+        }
+      });
+
+      if (viewName === 'music' && !currentMVId && appState.mvs.length > 0) {
+        selectMV(appState.mvs[0].id);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMediaTab(tab) {
+      const mvWrap = document.getElementById('mv-theater-wrapper');
+      const songWrap = document.getElementById('audio-discography-wrapper');
+      ['all', 'songs', 'mvs'].forEach(t => {
+        document.getElementById(`tab-media-${t}`).className = t === tab
+          ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition'
+          : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      });
+
+      mvWrap.classList.toggle('hidden', tab === 'songs');
+      songWrap.classList.toggle('hidden', tab === 'mvs');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'border-emerald-500/40 bg-dark-900/95 text-emerald-300',
+        error: 'border-rose-500/40 bg-dark-900/95 text-rose-300',
+        info: 'border-brand-500/40 bg-dark-900/95 text-brand-200'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-brand-400'
+      };
+
+      toast.className = `pointer-events-auto glass-card rounded-2xl p-4 border shadow-2xl flex items-start gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} mt-0.5 text-base"></i>
+        <p class="text-xs sm:text-sm font-medium leading-snug flex-1">${escapeHtml(message)}</p>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    function openConfirmDialog(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      okBtn.onclick = () => { cleanup(); onConfirm(); };
+      cancelBtn.onclick = cleanup;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * ============================================================================
+     * 10. INITIALIZATION ON WINDOW LOAD
+     * ============================================================================
+     */
+    async function renderAllSections() {
+      await renderBranding();
+      await renderMusicLists();
+      renderMVPlaylist();
+      await renderMembers();
+      renderHistory();
+      renderNotifications();
+      updateAuthUI();
+      updateStorageUsageDisplay();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await openDatabase();
+      const saved = await loadSiteState();
+      if (saved) {
+        appState = saved;
+      } else {
+        appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        await persistSiteState();
+      }
+
+      // Restore session if logged in previously
+      const savedSession = localStorage.getItem('tillip_session_user');
+      if (savedSession) {
+        try {
+          currentUser = JSON.parse(savedSession);
+        } catch (e) {
+          currentUser = null;
+        }
+      }
+
+      const savedGuest = localStorage.getItem('tillip_guest_stats');
+      if (savedGuest) {
+        try {
+          guestStats = JSON.parse(savedGuest);
+        } catch (e) {}
+      }
+
+      // Preload first song metadata onto sticky player
+      if (appState.songs.length > 0) {
+        const firstSong = appState.songs[0];
+        document.getElementById('player-title').textContent = firstSong.title;
+        document.getElementById('player-artist').textContent = `TILLIP • ${firstSong.album || 'Official Single'}`;
+        const cover = await getMediaBlobUrl(firstSong.coverMediaId);
+        if (cover) document.getElementById('player-cover').src = cover;
+      }
+
+      await renderAllSections();
+      startTrackingTimer();
+    });
+  </script>
+</body>
+</html>
